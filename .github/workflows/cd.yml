@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Open release pull requests and cut releases
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
@@ -42,7 +42,7 @@ jobs:
 
       - name: Dispatch vosfs publication
         if: steps.release.outputs['libs/vosfs--release_created'] == 'true'
-        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
+        uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d # v4.0.2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           event-type: pypi-release
@@ -55,7 +55,7 @@ jobs:
 
       - name: Dispatch fss-cli publication
         if: steps.release.outputs['libs/fss-cli--release_created'] == 'true'
-        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
+        uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d # v4.0.2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           event-type: pypi-release
